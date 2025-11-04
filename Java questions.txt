@@ -1,0 +1,342 @@
+Java questions
+ 
+Which of the following methods are available in the ResultSet Interface? (Select any TWO)
+A) beforeFirst()
+B) isOpen()
+C) absolute()
+D) goFirst()
+Answer: A) beforeFirst() and C) absolute()
+Which of the following is not an interface?
+a) Statement
+b) Connection
+c) PreparedStatement
+d) DriverManager
+Answer: D) DriverManager
+What is invalid about serialization in Java?
+a) Serialized objects can be persisted into a database.
+b) Serialization is the process of converting an object into a byte stream.
+c) Serialized objects can’t be persisted into a file.
+d) Serialized objects can be transferred over the network.
+Answer: C) Serialized objects can’t be persisted into a file.
+Which of the following are JPQL functions? (Select any TWO)
+a) LENGTH
+b) CONCAT
+c) CHARINDEX
+d) UCASE
+Answer: A) LENGTH and B) CONCAT
+Which of the following statements are NOT correct? (Select any TWO)
+a) A terminal operation on a stream produces another stream.
+b) A stream is NOT a data structure, i.e., it doesn’t store data.
+c) The operation average() is an intermediate operation.
+d) We can iterate a stream multiple times.
+Answer: A) and C)
+Which class can create a string that is thread-safe?
+a) StringBuilder
+b) String
+c) StringSafe
+d) StringBuffer
+Answer: D) StringBuffer
+What does setAutoCommit(false) do?
+a) never commits transaction
+b) does not commit transaction automatically after each query
+c) commits transaction after each query
+d) explicitly commits transaction
+Answer: B) does not commit transaction automatically after each query
+Choose the correct option based on this program:
+import java.util.function.Predicate;
+public class PredicateTest {
+public static void main(String[] args) {
+Predicate<String> notNull = ((Predicate<String>)(arg->arg==null)).negate(); //
+System.out.println(notNull.test(null));
+}}
+a) This program results in a compiler error in the line marked with a comment.
+b) This program crashes by throwing NullPointerException.
+c) This program prints "false."
+d) This program prints "true."
+Answer: C) This program prints "false."
+What is the purpose of a functional interface?
+a) To replace classes
+b) To group multiple methods
+c) To create objects
+d) To define a single action
+Answer: D) To define a single action
+What does Collections.sort internally use when the number of elements is greater than 7?
+a) Quick sort
+b) None
+c) Merge sort
+d) Insertion sort
+Answer: C) Merge sort
+What does the `removeIf()` method do in a Collection?
+a) Removes elements greater than a specified value
+b) Removes an element at a specified index
+c) Removes all elements from the collection
+d) Removes all elements that match the given predicate
+Answer: D) Removes all elements that match the given predicate
+What would be the output of the following code?
+List<String> list = new ArrayList<>(Arrays.asList(“apple”, “banana”, “cherry”));
+System.out.println(list.subList(1, 2));
+a) IndexOutOfBoundsException
+b) [banana]
+c) [banana, cherry]
+d) [cherry]
+Answer: B) [banana]
+What is the intent of the ‘mappedBy’ attribute in a bidirectional association mapping?
+a) It specifies the mapped column name
+b) It determines the primary key relationship
+c) It contains the name of the association-field on the owning side
+d) It defines the target entity class
+Answer: C) It contains the name of the association-field on the owning side
+Given the following class:
+When does the object created at line n1 become eligible for garbase collection? Choose one
+public class GCDemo {
+public static ArrayList<Object> l = new ArrayList();
+public void doIt() {
+HashMap<String, Object> m = new HashMap();
+Object o1 = new Object();  // line n1
+Object o2= new Object();
+m.put(“o1”, o1);
+o1 = o2; // line n2
+o1 = null; // line n3
+l.add(m);
+M = null; // line n4
+System.gc()  // line n5
+}}
+Which statement is correct about Hibernate and JPA?
+a) Hibernate supports Java language features beyond the JPA
+b) Hibernate and JPA are two different ORM frameworks for different programming languages
+c) Hibernate is a particular implementation of JPA
+d) Hibernate is used for database connection management, while JPA is used for entity mapping
+Answer: C) Hibernate is a particular implementation of JPA
+What is true?
+a) java.lang.System class has a static field called as err of type InputStream
+b) java.lang.System class has a static field called as in of type PrintStream
+c) We can use print(), println(), and write() methods in java.lang.System class for outputting string
+d) java.lang.System class has a static field called as out of type PrintStream
+e) None of the suggestions
+Answer: C) We can use print(), println(), and write() methods in java.lang.System class for outputting string
+Copilot says this answer is (d) java.lang.System class has a static field called as out of type PrintStream
+ Which of the following are true about Lambda expressions? (Select TWO)
+a) Java creates an anonymous inner class internally
+b) It is used where a Functional Interface is needed
+c) It cannot be used when an interface has static method
+d) It cannot be used for an interface that has default method
+Answer: A) and B)
+What is the maximum number of threads that can be created in a Java program?
+a) It depends on the amount of available memory
+b) There is no fixed limit
+c) It is limited to 100 threads
+d) It depends on the number of CPU cores
+Answer: A) It depends on the amount of available memory
+Given the class:
+What is the output if you run the compiled class as shown below? Choose one: java OptionalArgs Java
+import java.util.Optional;
+public class OptionalArgs {
+public static void main(String[] args) {
+var v = Optional.ofNullable(args[0])
+            .or(() -> Optional.ofNullable(args[1]))
+            .flatMap(o -> Optional.empty())
+            .stream().findFirst().orElse(“default”);
+System.out.print(v);
+}}
+a) Default
+b) A runtime exception
+c) Java
+d) Blank output
+Which of the following methods of IntStream interface is the terminal method?
+a) filter()
+b) skip()
+c) sorted()
+d) average()
+Answer: D) average()
+Which of the following is NOT a type of Maven repository?
+a) Distributed
+b) Remote
+c) Local
+d) Central
+Answer: A) Distributed
+What is the name of the thread in the following Java Program?
+class multithreaded_programming {
+public static void main(String argos[]) {
+Thread t = Thread.currentThread();
+System.out.println(t);
+}}
+Answer: A) The thread name in this program is main
+Which of the following is the advantage of using PreparedStatement in Java?
+a) Less memory usage
+b) Encourages SQL injection
+c) Prevents SQL injection
+d) High performance
+Answer: C) Prevents SQL injection
+nextIndex() and previousIndex() are methods of which interface?
+a) ListIterator
+b) Iterator
+c) IndexIterator
+d) NextPreviousIterator
+Answer: A) ListIterator
+_______ file specifies DBMS being used in JPA.
+a) pom.xml
+b) hibernate.cfg.xml
+c) persistence.xml
+d) config.xml
+Answer: C) persistence.xml
+Which class's `println` method do we invoke when we use `System.out.println`?
+a) OutputStreamWriter
+b) PrintStream
+c) FileWriter
+d) BufferedOutputStream
+e) PrintWriter
+Answer: B) PrintStream
+Which of the following is true about the Queue interface?
+a) It allows duplicate elements
+b) It follows First In First Out (FIFO) order
+c) All of the options
+d) It does not allow null elements
+Answer: C) All of the options
+Which of the following are valid ways to create a LocalDate object?
+a) LocalDate.of(2014, 0,30);
+b) LocalDate.of(2014);
+c) LocalDate.with(2014, 1, 30);
+d) LocalDate.now().plusDays(5);
+Answer: D) LocalDate.now().plusDays(5);
+Consider the following four steps for establishing a JDBC connection:
+1. Importing JDBC packages
+2. Formulating a database URL
+3. Calling the getConnection() method of java.sql.DriverManager class
+4. Registering JDBC Driver
+a) 1, 3, 4, 2
+b) 4, 3, 2, 1
+c) 1, 4, 2, 3
+d) 1, 2, 4, 3
+e) 1, 2, 3, 4
+Answer: C) 1, 4, 2, 3
+In Spring Data, which annotation is used to indicate a field as the primary key?
+a) @Key
+b) @EntityId
+c) @PrimaryKey
+d) @Id
+Answer: D) @Id
+Which method can be used to query for a single object using JdbcTemplate?
+a) queryForList()
+b) query()
+c) queryForObject()
+d) singleQuery()
+Answer: C) queryForObject()
+What does JdbcTemplate in Spring JDBC help with?
+a) Reducing boilerplate JDBC code
+b) Managing transactions
+c) ORM Mapping
+d) Object Relational Mapping with Hibernate
+Answer: A) Reducing boilerplate JDBC code
+Which of the following is NOT a responsibility of the RowMapper in Spring JDBC?
+a) Returning objects from the mapped rows
+b) Mapping a row of the result set to an object
+c) Handling data type conversions
+d) Establishing a database connection
+Answer: D) Establishing a database connection
+What is the role of the JpaRepository interface in Spring Boot?
+a) To enable WebSocket functionality
+b) To provide batch processing functionalities
+c) To provide RESTful web service capabilities
+d) To offer a central repository abstraction for JPA entities
+Answer: D) To offer a central repository abstraction for JPA entities
+What does Spring Data primarily aim to provide?
+a) Deployment mechanisms
+b) Data validation tools
+c) Data-access patterns implementation
+d) Web service endpoints
+Answer: C) Data-access patterns implementation
+Given two text files, file1.txt and file2.txt, in the working directory and a code fragment:
+What happens when compiling and executing the given code?
+try(BufferedReader reader = new BufferedReader(new FileReader(“file1.txt”))) {
+String line;
+while((line=reader.readLine()) != null) {
+        System.out.println(line);
+}
+reader = new BufferedReader(new FileReader(“file2.tst”));
+while((line=reader.readLine()) != null) {
+        System.out.println(line);
+}
+} catch (IOException e) {
+}
+a) It prints out the content of file1.txt, then that of file2.txt
+b) Compilation fails
+c) It prints out the content of file2.txt, then that of file1.txt
+d) It prints out the content of file2.txt only
+e) It prints out the content of file1.txt only
+Answer: B) Compilation fails
+In which directory are the resource files placed by default in a Maven project?
+a) /resources
+b) /src/main/java
+c) /src/resources
+d) /src/main/resources
+Answer: D) /src/main/resources
+Which two of the following aren’t the correct ways to create a Stream? (Select all that apply)
+a) Stream stream = Stream.of();
+b) Stream stream = Stream.generate(() -> “a”);
+c) Stream stream = Stream.ofNullable(“a”);
+d) Stream stream = new Stream();
+e) Stream<String> stream = Stream.builder().add(“a”).build();
+f) Stream stream = Stream.empty();
+g) Stream stream = Stream.of(“a”);
+Answer: A) and D)
+Which of the following is NOT an advantage of ORM?
+a) Less storage
+b) Performance
+c) Productivity
+d) Vendor Independence
+Answer: A) Less storage
+How does the `ArrayDeque` maintain its structure?
+a) None of the options
+b) It uses a dynamic array
+c) It uses linked nodes
+d) It uses a fixed-size array
+Answer: B) It uses a dynamic array
+Which module of Spring provides JDBC functionalities?
+a) spring-jdbc
+b) spring-orm
+c) spring-core
+d) spring-data
+Answer: A) spring-jdbc
+The @EnableJPARepositories annotation is used to:
+a) Activate Spring Data JPA repositories
+b) Initialize JPA EntityManager
+c) Enable Spring Security for JPA repositories
+d) Enable JPA’s second-level cache
+Answer: A) Activate Spring Data JPA repositories
+What is the main advantage of using the SimpleJdbcInsert and SimpleJdbcCall classes in Spring JDBC?
+a) Automatic transaction management
+b) Eliminating the need to write boilerplate SQL code
+c) Providing caching mechanisms
+d) Easier ORM capabilities
+Answer: B) Eliminating the need to write boilerplate SQL code
+To perform named parameter JDBC operations, which template class would you use in Spring?
+a) ParameterizedJdbcTemplate
+b) NamedParameterJdbcTemplate
+c) SimpleJdbcTemplate
+d) JdbcTemplate
+Answer: B) NamedParameterJdbcTemplate
+What does the @Transactional annotation do in Spring Data?
+a) Provides isolation between concurrent transactions
+b) All of the options
+c) Makes a method run within a database transaction
+d) Ensures data integrity
+Answer: B) All of the options
+Which exception hierarchy does Spring JDBC use for database-related errors?
+a) JDBCException
+b) SQLException
+c) DataAccessException
+d) DatabaseException
+Answer: C) DataAccessException
+In Spring Boot, which annotation is used to define SQL queries in repository interfaces?
+a) @SqlQuery
+b) @DatabaseQuery
+c) @Select
+d) @Query
+Answer: D) @Query
+For deriving derived delete queries in Spring Data, which keyword can be used within method names?
+a) RemoveBy
+b) DeleteBy
+c) EraseBy
+d) DeleteFrom
+Answer: B) DeleteBy
+ 

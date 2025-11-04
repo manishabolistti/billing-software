@@ -1,0 +1,13 @@
+<p-card [header]="cardTitle">
+  <div class="grid grid-cols-4 gap-4 p-4">
+    <div
+      *ngFor="let stat of stats"
+      class="rounded-lg text-center p-4"
+      [ngStyle]="{ background: stat.color || '#f0f0f0' }"
+    >
+      <i *ngIf="stat.icon"  [ngClass]="stat.icon" class="text-xl"></i>
+      <div class="font-semibold mt-2">{{ stat.title }}</div>
+      <h2 class="text-2xl mt-1">{{ stat.value }}</h2>
+    </div>
+  </div>
+</p-card>

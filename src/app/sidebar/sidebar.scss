@@ -1,0 +1,14 @@
+:host ::ng-deep .p-sidebar {
+  width: 250px;
+}
+
+ul {
+  padding-left: 0;
+  li {
+    list-style: none;
+    a {
+      text-decoration: none;
+      font-weight: 500;
+    }
+  }
+}

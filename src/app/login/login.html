@@ -1,0 +1,33 @@
+ <div class="card" style="background: linear-gradient(135deg, #66ea8b 0%, #d4eadc 100%); display: grid; height: 94vh; padding: 150px;">
+    
+    <div  class="flex flex-col md:flex-row login-card">
+        <div *ngIf="isLogin" class="w-full md:w-5/12 flex flex-col items-center justify-center gap-3 py-5 ">
+            <p-avatar icon="pi pi-user" class="mr-2" style="color: #66ea8b; background-color: white;" size="xlarge" shape="circle" />
+            <h2 class="text-2xl font-bold mb-3">Welcome</h2>
+            <app-dynamic-form-component
+            [fields]="loginFields"
+            (formSubmit)="onLoginSubmit($event)"
+            ></app-dynamic-form-component>    
+        </div>
+        
+        <div *ngIf="!isLogin" class="w-full md:w-5/12 flex items-center justify-center py-5">
+            <p-button label="Log-in" icon="pi pi-user" severity="success" class="w-full max-w-[17.35rem]" styleClass="w-full mx-auto" (click)="getLogin()"/>
+        </div>
+        <div class="w-full md:w-2/12">
+            <p-divider layout="vertical" class="!hidden md:!flex"><b>OR</b></p-divider>
+            <p-divider layout="horizontal" class="!flex md:!hidden" align="center"><b>OR</b></p-divider>
+        </div>
+        <div *ngIf="isLogin" class="w-full md:w-5/12 flex items-center justify-center py-5">
+            <p-button label="Sign Up" icon="pi pi-user-plus" severity="success" class="w-full max-w-[17.35rem]" styleClass="w-full mx-auto" (click)="getLogin()"/>
+        </div>
+        <div *ngIf="!isLogin" class="w-full md:w-5/12 flex flex-col items-center justify-center gap-3 py-5 ">
+            <p-avatar icon="pi pi-user-plus" class="mr-2" style="color: #66ea8b; background-color: white;" size="xlarge" shape="circle" />
+            <h2 class="text-2xl font-bold mb-3">Welcome</h2>
+            <app-dynamic-form-component
+            [fields]="signupFields"
+            (formSubmit)="onSignupSubmit($event)"
+            ></app-dynamic-form-component>
+        
+        </div>
+        </div>
+

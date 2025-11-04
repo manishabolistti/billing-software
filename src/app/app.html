@@ -1,0 +1,5 @@
+<app-sidebar *ngIf="currentUser$ | async as session"></app-sidebar>
+
+<p-toast></p-toast>
+
+<router-outlet />

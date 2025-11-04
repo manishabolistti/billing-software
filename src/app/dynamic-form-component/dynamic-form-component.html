@@ -1,0 +1,68 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-4 w-full">
+  <div *ngFor="let field of fields" class="flex flex-col gap-2">
+    <ng-container [ngSwitch]="field.type">
+      <!-- Text -->
+      <p-floatlabel *ngSwitchCase="'text'" >
+        <input pInputText id="{{ field.name }}" [formControlName]="field.name"
+          [class.p-invalid]="form.get(field.name)?.invalid && form.get(field.name)?.touched" class="w-full"/>
+        <label for="{{ field.name }}">{{ field.label }}</label>
+      </p-floatlabel>
+
+      <!-- Email -->
+      <p-floatlabel *ngSwitchCase="'email'">
+        <input pInputText id="{{ field.name }}" type="email" [formControlName]="field.name"
+          [class.p-invalid]="form.get(field.name)?.invalid && form.get(field.name)?.touched" class="w-full"/>
+        <label for="{{ field.name }}">{{ field.label }}</label>
+      </p-floatlabel>
+
+      <!-- Password -->
+      <p-floatlabel *ngSwitchCase="'password'">
+        <input pPassword id="{{ field.name }}" [formControlName]="field.name"
+          [class.p-invalid]="form.get(field.name)?.invalid && form.get(field.name)?.touched" class="w-full"/>
+        <label for="{{ field.name }}">{{ field.label }}</label>
+      </p-floatlabel>
+
+      <!-- Number -->
+      <p-floatlabel *ngSwitchCase="'number'">
+        <input pInputText id="{{ field.name }}" type="number" [formControlName]="field.name"
+          [class.p-invalid]="form.get(field.name)?.invalid && form.get(field.name)?.touched" class="w-full"/>
+        <label for="{{ field.name }}">{{ field.label }}</label>
+      </p-floatlabel>
+
+      <!-- Select -->
+      <p-floatlabel *ngSwitchCase="'select'">
+        <p-select id="{{ field.name }}" [options]="field.options" [formControlName]="field.name"
+          optionLabel="label" optionValue="value"
+          [class.p-invalid]="form.get(field.name)?.invalid && form.get(field.name)?.touched" class="w-full">
+        </p-select>
+        <label for="{{ field.name }}">{{ field.label }}</label>
+      </p-floatlabel>
+
+      <!-- File Upload -->
+      <div *ngSwitchCase="'file'" >
+        <label class="text-green-600 font-medium">{{ field.label }}</label>
+        <p-fileUpload name="{{ field.name }}" mode="basic" customUpload="true"
+          (uploadHandler)="onFileChange($event, field.name)" [auto]="true"
+          [chooseLabel]="'Profile'" chooseIcon="pi pi-user" class="w-full">
+        </p-fileUpload>
+
+        <!-- Image Preview -->
+        <img *ngIf="imagePreviewUrls[field.name]" [src]="imagePreviewUrls[field.name]" alt="Preview"
+          class="w-32 h-32 object-cover rounded border" />
+
+        <!-- Filename Display -->
+        <div *ngIf="!imagePreviewUrls[field.name] && fileInputs[field.name]" class="text-green-600 text-sm">
+          File selected: {{ fileInputs[field.name]?.name }}
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Validation Message -->
+    <p-message *ngIf="form.get(field.name)?.invalid && form.get(field.name)?.touched"
+      severity="error" size="small" variant="simple">
+      {{ field.label }} is required.
+    </p-message>
+  </div>
+
+  <button pButton severity="success" type="submit"><span pButtonLabel>Submit</span></button>
+</form>
